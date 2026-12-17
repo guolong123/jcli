@@ -154,6 +154,8 @@ class TestSubcommandHelp:
         ("build", "get"),
         ("build", "log"),
         ("build", "stop"),
+        ("build", "term"),
+        ("build", "kill"),
         ("build", "queue"),
         ("node", "list"),
         ("node", "get"),

@@ -89,6 +89,34 @@ methods:
           type: int
           argument: true
 
+  term:
+    description: Forcibly terminate running steps of a build (use if stop does not work)
+    http:
+      method: POST
+      path: "job/{{ job_name | replace('/', '/job/') }}/{{ number }}/term"
+    params:
+      path:
+        - name: job_name
+          type: string
+          argument: true
+        - name: number
+          type: int
+          argument: true
+
+  kill:
+    description: Forcibly kill an entire build (last resort)
+    http:
+      method: POST
+      path: "job/{{ job_name | replace('/', '/job/') }}/{{ number }}/kill"
+    params:
+      path:
+        - name: job_name
+          type: string
+          argument: true
+        - name: number
+          type: int
+          argument: true
+
   queue:
     description: Show the current Jenkins build queue
     http:

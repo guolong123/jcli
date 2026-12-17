@@ -36,6 +36,8 @@ jcli build rebuild <job> <number>          # 重建（复用上次构建参数�
 jcli build rebuild <job> <number> --set KEY=VAL  # 重建并覆盖参数（可重复）
 jcli build replay <job> <number> <jenkinsfile>  # 回放（使用修改后的 Jenkinsfile）
 jcli build stop <job> <number>             # 停止构建
+jcli build term <job> <number>             # 强制终止运行中的步骤（stop 无效时使用）
+jcli build kill <job> <number>             # 强制杀死整个构建（最后手段）
 jcli build queue                           # 查看构建队列
 ```
 

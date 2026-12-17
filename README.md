@@ -22,7 +22,7 @@ jcli/specs/
   _auth.yaml          Server auth chain (basic auth + crumb, as cliyard plugins)
   resources/          One YAML spec per Jenkins domain
     job.yaml          job list/get/create/config/copy/enable/disable/delete
-    build.yaml        build list/get/trigger/replay/log/stop/queue
+    build.yaml        build list/get/trigger/replay/log/stop/term/kill/queue
     node.yaml         node list/get/delete/toggle
     plugin.yaml       plugin list/get/install/uninstall
     credential.yaml   credential list/get/create/delete
@@ -198,6 +198,8 @@ jcli build rebuild JOB_NAME BUILD_NUMBER --set KEY=VAL   ... and override values
 jcli build replay JOB_NAME BUILD_NUMBER JENKINSFILE   Replay a build with a custom Jenkinsfile
 jcli build log JOB_NAME BUILD_NUMBER        Show console log for a build
 jcli build stop JOB_NAME BUILD_NUMBER       Stop a running build
+jcli build term JOB_NAME BUILD_NUMBER       Forcibly terminate running steps
+jcli build kill JOB_NAME BUILD_NUMBER       Forcibly kill the entire build
 jcli build queue                            Show the current build queue
 ```
 

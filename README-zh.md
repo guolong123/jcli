@@ -20,7 +20,7 @@ specs/
   _auth.yaml          服务器认证链（basic auth + crumb，以 cliyard 插件形式）
   resources/          每个 Jenkins 领域一个 YAML spec
     job.yaml          job list/get/create/config/copy/enable/disable/delete
-    build.yaml        build list/get/trigger/replay/log/stop/queue
+    build.yaml        build list/get/trigger/replay/log/stop/term/kill/queue
     node.yaml         node list/get/delete/toggle
     plugin.yaml       plugin list/get/install/uninstall
     credential.yaml   credential list/get/create/delete
@@ -120,6 +120,8 @@ jcli build rebuild <job> <number> # 重建（复用上次参数）
 jcli build rebuild <job> <number> --set KEY=VAL  # 重建并覆盖参数（可多次）
 jcli build replay <job> <number> <jenkinsfile> # 用指定 Jenkinsfile 回放构建
 jcli build stop <job> <number>   # 停止构建
+jcli build term <job> <number>   # 强制终止运行中的步骤
+jcli build kill <job> <number>   # 强制杀死整个构建
 jcli build queue                 # 查看构建队列
 ```
 
